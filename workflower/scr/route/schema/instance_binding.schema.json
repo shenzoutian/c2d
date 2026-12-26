@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "BindingIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "entry_id": {
+          "minLength": 1,
+          "title": "Entry Id",
+          "type": "string"
+        },
+        "series_id": {
+          "minLength": 1,
+          "title": "Series Id",
+          "type": "string"
+        },
+        "component_id": {
+          "minLength": 1,
+          "title": "Component Id",
+          "type": "string"
+        },
+        "subseries_id": {
+          "minLength": 1,
+          "title": "Subseries Id",
+          "type": "string"
+        },
+        "coordinate_id": {
+          "minLength": 1,
+          "title": "Coordinate Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entry_id",
+        "series_id",
+        "component_id",
+        "subseries_id",
+        "coordinate_id"
+      ],
+      "title": "BindingIdentity",
+      "type": "object"
+    },
+    "LegendBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "predicted_entry_id": {
+          "minLength": 1,
+          "title": "Predicted Entry Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "ambiguous",
+            "unreadable",
+            "unassigned"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "entry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Entry Id"
+        },
+        "series_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Series Id"
+        },
+        "observed_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed Text"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/LegendIdentity"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "predicted_entry_id",
+        "status",
+        "entry_id",
+        "series_id",
+        "observed_text",
+        "candidates",
+        "reason"
+      ],
+      "title": "LegendBinding",
+      "type": "object"
+    },
+    "LegendIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "entry_id": {
+          "minLength": 1,
+          "title": "Entry Id",
+          "type": "string"
+        },
+        "series_id": {
+          "minLength": 1,
+          "title": "Series Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entry_id",
+        "series_id"
+      ],
+      "title": "LegendIdentity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "target_id": {
+      "minLength": 1,
+      "title": "Target Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "resolved",
+        "ambiguous",
+        "unreadable",
+        "unassigned"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "entry_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Entry Id"
+    },
+    "series_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Series Id"
+    },
+    "component_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Component Id"
+    },
+    "subseries_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Subseries Id"
+    },
+    "coordinate_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Coordinate Id"
+    },
+    "observed_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Observed Text"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/BindingIdentity"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reason"
+    },
+    "legend_binding": {
+      "$ref": "#/$defs/LegendBinding"
+    }
+  },
+  "required": [
+    "target_id",
+    "status",
+    "entry_id",
+    "series_id",
+    "component_id",
+    "subseries_id",
+    "coordinate_id",
+    "observed_text",
+    "candidates",
+    "reason",
+    "legend_binding"
+  ],
+  "title": "InstanceBinding",
+  "type": "object"
+}

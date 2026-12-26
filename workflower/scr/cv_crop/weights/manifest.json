@@ -1,0 +1,9 @@
+{
+  "repository": "CMEG-IITR/yolo12_unique_multimat",
+  "revision": "7e85bdbe1809e330806f1e8a74ec45e9f1170ed1",
+  "file": "yolo12_unique_multimat.pt",
+  "sha256": "7a92fbc6571ef025575db6613b78b968c7e340f98a044341bb8581cd11f2605f",
+  "bytes": 40836967,
+  "license": "CC-BY-NC-4.0",
+  "url": "https://huggingface.co/CMEG-IITR/yolo12_unique_multimat/resolve/7e85bdbe1809e330806f1e8a74ec45e9f1170ed1/yolo12_unique_multimat.pt"
+}

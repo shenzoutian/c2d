@@ -1,0 +1,131 @@
+{
+  "$defs": {
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "JSON Pointer relative to the owning task body.",
+          "pattern": "^(?:/.*)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "unreadable",
+            "ambiguous",
+            "incomplete",
+            "unsupported",
+            "conflict",
+            "out_of_view"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "candidates": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "Layout": {
+      "additionalProperties": false,
+      "properties": {
+        "layout_type": {
+          "enum": [
+            "single",
+            "inset",
+            "subplot",
+            "non_chart",
+            "unknown"
+          ],
+          "title": "Layout Type",
+          "type": "string"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "layout_type",
+        "complete"
+      ],
+      "title": "Layout",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "f2d.vlm.v7",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "images_id": {
+      "description": "Exact input basename including extension, supplied by Host.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Images Id",
+      "type": "string"
+    },
+    "image_son_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Host materialized view ID, including whole-source views; null before view creation (layout task).",
+      "title": "Image Son Id"
+    },
+    "layout": {
+      "$ref": "#/$defs/Layout"
+    }
+  },
+  "required": [
+    "schema_version",
+    "images_id",
+    "image_son_id",
+    "layout"
+  ],
+  "title": "LayoutResponse",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:f2d:vlm:v7:layout",
+  "description": "F2D VLM v5 observation and Host composition contract. Use semantic.validate for cross-reference/identity checks in addition to JSON Schema validation."
+}

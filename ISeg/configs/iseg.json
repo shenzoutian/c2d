@@ -1,0 +1,71 @@
+{
+  "format": "iseg-route-c-training.v1",
+  "model_version": "ISeg",
+  "architecture": "iseg_route_c_v1",
+  "description": "Paper configuration for 0.21B pure-vision ISeg: DINOv3-ConvNeXt-Large FPN + stride-2 RGB detail stream, 3-layer legend-agnostic prototype decoder (K=48, D=256), stop-gradient InfoNCE primitive ownership, dual-cue Layer-2 legend binding, and labeled-major-tick-only supervision (18 cumulative epochs / 123.8k updates on 74.8k procedural + 18,963 real PMC charts).",
+  "vlm_variant": "none",
+  "attach_vlm_lora": false,
+  "init_weights": null,
+  "init_weights_sha256": null,
+  "allow_new_head_init": false,
+  "entries": 48,
+  "hidden": 256,
+  "heads": 8,
+  "ffn": 1024,
+  "fpn_channels": 192,
+  "detail_channels": 32,
+  "curve_channels": 32,
+  "bar_slots_per_cell": 2,
+  "bar_stride": 2,
+  "bar_topk": 384,
+  "scatter_topk": 384,
+  "legend_topk": 24,
+  "scatter_patch_appear": true,
+  "enable_legend_matcher": true,
+  "disable_detail_s2": false,
+  "disable_sg_infonce": false,
+  "strong_dataset": "../data/strong_core_40k",
+  "extra_strong_datasets": [
+    "../data/strong_hbar_stacked_4k",
+    "../data/strong_originpro_14k",
+    "../data/strong_multirenderer_16.8k"
+  ],
+  "strong_augment": {
+    "p_rot90_vbar": 0.65,
+    "p_rot90_other": 0.05,
+    "p_error_bar": 0.22,
+    "p_monochrome": 0.16
+  },
+  "real_pmc_dataset": "../data/real_pmc_18963",
+  "real_pmc_ratio": 0.35,
+  "real_pmc_val_size": 1000,
+  "real_pmc_split_seed": "iseg-route-c-pmc-val-v1",
+  "pmc_class_multipliers": {
+    "horizontal bar": 4,
+    "scatter": 2,
+    "scatter-line": 2
+  },
+  "epochs": 18,
+  "global_batch": 16,
+  "warmup_updates": 150,
+  "lr_floor_ratio": 0.02,
+  "max_grad_norm": 1.0,
+  "weight_decay": 0.01,
+  "seed": 20261223,
+  "save_every": 2000,
+  "cpu_threads_per_rank": 2,
+  "lr": {
+    "visual": 4.0e-6,
+    "heads": 4.0e-5
+  },
+  "loss_weights": {
+    "parent": 1.25,
+    "legend_anchor": 0.6,
+    "legend_match": 1.2,
+    "coordinate": 1.55,
+    "curve_geometry": 1.75,
+    "scatter_geometry": 1.35,
+    "bar_geometry": 1.85,
+    "ownership": 2.0
+  }
+}

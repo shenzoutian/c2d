@@ -1,0 +1,113 @@
+{
+  "schema_version": "f2d.vlm.v7",
+  "status": "design contract; current base Qwen3-VL has no F2D fine-tuning or certified train/deploy pixel parity",
+  "tasks": [
+    "layout",
+    "chart_type",
+    "coordinate"
+  ],
+  "task_units": "Three global observations cover layout, chart family and coordinate text. A local symbol read requires a supplied symbol mask. ISeg-V2 returns typed series and children without legend symbols.",
+  "parameter_scope": [
+    "language_model",
+    "vision_encoder",
+    "multimodal_merger"
+  ],
+  "scope_rule": "Record actual trainable parameter names and gradients. If any component is intentionally frozen, name and report that narrower scope instead of calling it full-parameter training.",
+  "data_contract": {
+    "images_id": "Host-supplied exact basename, never a visually inferred target",
+    "image_son_id": "Host materialized view ID, including full-image views; null before layout routing materializes a view.",
+    "chart_type_context": "analysis image plus identity",
+    "coordinate_context": "Coordinate inventory is read on original RGB with chart_type. A separate tick audit compares registered original and marked RGB for each numeric or categorical axis. Reviewed numeric slots preserve physical order with the string nan for ignored predictions.",
+    "upstream_variants": [
+      "valid ground-truth context for controlled training",
+      "actual predicted context",
+      "controlled corrupted context with targets made answerable under that exact input"
+    ],
+    "hidden_mapping_rule": "VLM supplies axes and observed systems only. Host derives unique-system component ownership, retaining multiple systems as ambiguity.",
+    "crop_rule": "Ground truth and phrase masks reflect only visible post-crop/post-inset-exclusion content. Original full-image labels must not supervise removed content.",
+    "split_unit": "source figure/document/generation template groups rather than independent crops of the same source",
+    "raw_text_rule": "Transcribe only visible characters and preserve unreadable slots. Never complete ticks, endpoints, zeros, steps, arithmetic/geometric sequences, inferred ranges or another axis. SFT targets contain literal strings, not numeric interpretations.",
+    "bar_category_sequence": "Base category slots in visible screen order (x left-to-right, y top-to-bottom), including null unreadable slots; physical tick marks unnecessary. Group headers stay category_groups. Do not match/repair labels to predicted bar counts.",
+    "series_identity": "Each native ISeg series ID is the Host series ID. Every physical child is its own component and subseries. A missing legend symbol leaves the printed label unobserved and preserves series ownership.",
+    "cv_feedback": "CV holds are diagnostic candidates, never automatic ground-truth corrections. Review source image before supervision; keep model observations and corrected targets separate; final benchmark excluded from training.",
+    "layout_context": "Whole normalized source plus identity only; no GT layout, detector candidates, boxes, or series metadata."
+  },
+  "mask_training": {
+    "method": "Adapt existing position-assisted supervision; PGA/SMAM is a compatible design direction, not an installed feature of this bundle",
+    "main_path": "ordinary multimodal generation on the complete analysis image with standard SFT supervision",
+    "auxiliary_path": "training-only phrase-to-region masks and SMAM auxiliary logits/loss for aligned answer tokens",
+    "alignment_key": [
+      "sample identity",
+      "object identity",
+      "JSON field path",
+      "span in final serialized answer tokens",
+      "mask after the exact image transforms"
+    ],
+    "unmapped_tokens": "JSON structure, IDs and tokens without valid region alignment still receive ordinary SFT; no fabricated masks",
+    "inference": "Training-only phrase masks and auxiliary SMAM are absent at inference. Separate legend-symbol observation consumes only actual predicted symbol Mask context and its derived ring cue; ISeg entry→parent→child ownership is inherited by Host, never re-matched by VLM.",
+    "base_model_adaptation": "Verify actual attention layers and dynamic visual grids/merging of the chosen model; published Qwen2.5-VL code is not proof of direct Qwen3-VL compatibility"
+  },
+  "engineering_gates": [
+    "one resolved contract/data manifest is actually consumed by every module",
+    "Both global observation tasks and the independent three-image local symbol observation must have their exact contexts represented before claiming full-chain training; the current one-image importer covers only the two global tasks.",
+    "image transforms and phrase-mask-to-token spans are correct, including repeated strings and JSON escaping",
+    "normal-path SFT loss, EOS labels and truncation handling are valid",
+    "intended parameters are trainable and receive gradients; optimizer includes them",
+    "memory use is feasible and save/reload reproduces the intended parameter set",
+    "zero auxiliary weight does not alter the intended normal forward path; inference removes auxiliary components",
+    "actual weights, processor, schema, prompts and dataset identities are recorded",
+    "For three-image legend observation, verify actual processor image grids, transforms, visual-token counts and resource use; no parity certification from mocks or source inspection."
+  ],
+  "capability_gates_before_training": [],
+  "evaluation": {
+    "raw_vlm_track": "Global chart/coordinate observations use the actual image and chart_type context only. Separately evaluate each predicted-symbol-assisted local label read, uniqueness and candidate text abstention. Host inherits physical instance identity.",
+    "external_mapping_track": "if allowed external/oracle mapping is used by Host, report it as an assisted system track with explicit input provenance",
+    "primary_measures": [
+      "chart family set precision/recall",
+      "ISeg physical child inventory and Host inheritance correctness, separately from local label observation quality",
+      "raw transcription quality",
+      "tick-slot deletion/insertion/order error",
+      "binding error versus coverage",
+      "correct abstention on unanswerable fields",
+      "complete source-figure extraction and partial extraction coverage",
+      "Legend-symbol adjacent-label transcription and program-inherited component/subseries correctness, evaluated separately"
+    ],
+    "mask_check": "With fixed inference inputs, changing or removing training-only mask sidecars must not change the inference program's inputs or outputs.",
+    "id_evaluation": "match physical object graphs up to consistent local-ID renaming",
+    "denominators": "keep an unchanged source set; report failures and coverage, not only successfully emitted queries",
+    "frozen_test": "keep final test separate from failure-driven curriculum construction"
+  },
+  "primary_sources": [
+    "https://openaccess.thecvf.com/content/CVPR2026/papers/Ito_Phrase-Grounding-Aware_Supervised_Fine-Tuning_for_Chart_Recognition_via_Side-Masked_Attention_CVPR_2026_paper.pdf",
+    "https://github.com/jaxa/PGA-SFT"
+  ],
+  "message_contract": {
+    "system": "scr/vlm/prompts/system.txt",
+    "core_user": "One native analysis image followed by the dedicated chart_type or coordinate prompt; production coordinate uses original RGB with chart_type, followed by a separate axis tick audit.",
+    "answer": "v7 structured observations with Host image identity, layout, chart family or coordinate text according to the task.",
+    "layout": "The VLM reads layout on the normalized image. Host routes single views directly and invokes MatMM for inset and subplot.",
+    "tick_transcription": "Mandatory screen order: x left_to_right; y top_to_bottom, including categorical and inverted axes. Preserve null slots; never sort labels by value. CV requires strictly ascending measured pixel positions; count mismatch remains held without independently anchored correspondence."
+  },
+  "runtime_extensions": {
+    "symbol_observation": {
+      "status": "Runs only when the index supplies an observed legend-symbol mask. ISeg-V2 has no such output. Host records symbol unavailability for each native series.",
+      "input_order": [
+        "symbol_context_rgb",
+        "symbol_context_mask",
+        "symbol_context_highlight"
+      ],
+      "input_contract": "Three native same-canvas images: exact RGB/symbol-mask crop and derived external-ring cue. Crop is Mask-derived context, not certified legend ROI. Full-canvas context is held without HTTP; no mask support is trimmed.",
+      "output_contract": "Visible label text, uniqueness unique/ambiguous/none, candidate_texts for actual multiple labels, readable/unreadable/unassigned status, and optional-null original symbol color; no IDs or instance decisions.",
+      "binding_rule": "Host carries the native series and child IDs through measurement. A uniquely readable symbol supplies its printed label. Absent and ambiguous labels remain unbound.",
+      "future_training": "Use the identical three-image prompt/schema contract and actual predicted symbols or recorded variants; preserve ambiguity and failure cases."
+    },
+    "tick_audit": {
+      "input_order": [
+        "original_rgb",
+        "axis_tick_review",
+        "axis_tick_slot_crops"
+      ],
+      "output_contract": "For numeric ticks, read the printed value directly at each registered slot and report high/medium/low pair confidence. The independent original reading is provenance. Keep unused slots as nan and skip missing printed ticks. Categories keep original category references and may identify a category-unit X axis in mixed charts."
+    }
+  }
+}

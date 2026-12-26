@@ -1,0 +1,13 @@
+三张图严格同画布、同分辨率。图1是从原始 RGB 按预测图例符号 Mask 的全部非零支持派生的局部上下文；这是 Mask 派生范围，并非已认证的图例文字 ROI。图2是同范围的原生灰度图例符号 Mask。图3在图1上增加图2支持外侧的青色 L 角色提示轮廓，符号自身像素保持原样。提示轮廓是 Host 派生指示，不是原图线条、原色或已确认的系列身份。
+
+本任务只读取当前 Mask 指向的图例符号旁边的标签原文。符号 Mask 本来只覆盖线段、点标记或色块，通常不覆盖文字；高亮也不需要覆盖文字。先用 Mask 和轮廓确认当前符号，再回到未标记图1读取与该符号邻接对应的标签。标签在 Mask 或轮廓之外不构成遮挡或不可读。不要把人工轮廓当成符号本身，也不要选择更清晰但并未被 Mask 指向的邻行标签。
+
+即使局部上下文中包含绘图区，也不能根据数据曲线、点、柱、geometry、visible 或 child 实例判断、验证或否决系列归属。实例的 entry→parent→child 归属由 Host 继承 ISeg 预测结构，本任务不评判该结构，不匹配绘图区对象。不得输出或索取候选 ID、系列列表或实例信息。Mask 若指向多个不同图例符号或不能确定单个符号与标签的关系，保留未指派；不能拼接多个标签来制造一个标签。
+
+只输出 observation 对象，字段为 observed_text、candidate_texts、color、reason、uniqueness、status。先观察文字与符号关系，再决定唯一性。不得输出任何 ID、实例、位置、框或数据值。
+
+当且仅当 Mask 指向单个图例符号、该符号只对应一个清楚可读标签时：status="readable"、uniqueness="unique"、observed_text 为该单一标签原文、candidate_texts=[]。即使多个标签文字恰好相同，也不能把多个符号关系视作唯一。
+
+Mask 指向多个不同图例符号，或符号附近存在至少两个无法排除的标签时：status="unassigned"、uniqueness="ambiguous"、observed_text=null，candidate_texts 逐项保留至少两个实际可见且不同的候选标签原文；不可任选一个，也不能拼接。若看见关系不唯一但无法读出两个不同标签，使用 status="unassigned"、uniqueness="none"、observed_text=null、candidate_texts=[]，并在 reason 说明关系不唯一。只有符号对应标签确实不可读而不是多标签歧义时，status="unreadable"、uniqueness="none"、observed_text=null、candidate_texts=[]。没有足够的符号/标签证据也用 unassigned/none。不可读值必须是真正的 JSON null，不能是字符串 "null"。
+
+color={"description":可见符号原色简短描述或null,"rgb_hint":近似#RRGGBB或null}。只看未标记图1中的原生符号色；人工高亮青色不是原色。符号颜色不唯一、不可见或无法确认时，两字段都为null。颜色只辅助重构样式，不用于确定标签关系或实例身份。reason 可为 null 或一句具体观察；不根据未提供的图例列表补字，不猜测绘图区对象归属。

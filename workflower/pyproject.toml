@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chart2data"
+version = "1.0.0"
+description = "chart2data — Neuro-symbolic scientific chart data inversion with layout routing, ISeg instance masks, contract-bound VLM observations, pixel-free CV metrology, and selective release gating"
+requires-python = ">=3.11"
+dependencies = [
+    "iseg==4.0.0.dev0",
+    "editdistance>=0.8",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "Pillow>=10",
+    "pydantic>=2",
+    "jsonschema>=4.23",
+    "requests>=2.31",
+    "opencv-python>=4.8",
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "transformers>=4.46",
+    "timm>=1.0",
+    "safetensors>=0.4",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+panels = ["ultralytics>=8.3"]
+serving = ["vllm>=0.7", "transformers>=4.46", "xgrammar>=0.1"]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scr*"]
+
+[tool.setuptools.package-data]
+"scr.vlm" = ["*.json", "prompts/*.txt"]
+"scr.route" = ["schema/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = [".", ".."]
+addopts = "-ra"
+cache_dir = ".pytest_cache"

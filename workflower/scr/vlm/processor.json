@@ -1,0 +1,22 @@
+{
+  "schema_version": "f2d-vlm-processor-profile.v5",
+  "min_pixels": 65536,
+  "max_pixels": 1048576,
+  "max_length": 16384,
+  "patch_size": 16,
+  "merge_size": 2,
+  "temporal_patch_size": 2,
+  "image_transform": "RGB semantic image; native full-canvas L masks converted by actual processor; resize only; no center crop",
+  "answer_serialization": {
+    "property_order": "observations-before-host-identities.v5",
+    "separators": [
+      ", ",
+      ": "
+    ]
+  },
+  "api_mm_processor_kwargs": {
+    "min_pixels": 65536,
+    "max_pixels": 1048576
+  },
+  "serving_pixel_parity_certified": false
+}

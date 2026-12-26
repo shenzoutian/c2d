@@ -1,0 +1,142 @@
+{
+  "$defs": {
+    "ChartType": {
+      "additionalProperties": false,
+      "properties": {
+        "types": {
+          "items": {
+            "enum": [
+              "curve",
+              "scatter",
+              "bar"
+            ],
+            "type": "string"
+          },
+          "title": "Types",
+          "type": "array"
+        },
+        "other_types": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Other Types",
+          "type": "array"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "types",
+        "other_types",
+        "complete"
+      ],
+      "title": "ChartType",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "JSON Pointer relative to the owning task body.",
+          "pattern": "^(?:/.*)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "unreadable",
+            "ambiguous",
+            "incomplete",
+            "unsupported",
+            "conflict",
+            "out_of_view"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "candidates": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "Issue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "f2d.vlm.v7",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "images_id": {
+      "description": "Exact input basename including extension, supplied by Host.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Images Id",
+      "type": "string"
+    },
+    "image_son_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Host materialized view ID, including whole-source views; null before view creation (layout task).",
+      "title": "Image Son Id"
+    },
+    "chart_type": {
+      "$ref": "#/$defs/ChartType"
+    }
+  },
+  "required": [
+    "schema_version",
+    "images_id",
+    "image_son_id",
+    "chart_type"
+  ],
+  "title": "ChartTypeResponse",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:f2d:vlm:v7:chart_type",
+  "description": "F2D VLM v5 observation and Host composition contract. Use semantic.validate for cross-reference/identity checks in addition to JSON Schema validation."
+}

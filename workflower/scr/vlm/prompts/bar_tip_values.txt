@@ -1,0 +1,7 @@
+Each tile in this contact sheet is labeled with a bar ID (bar_0, bar_1, ...) and highlights one target bar with a thin magenta rectangle and a magenta dot at its free end.
+For every labeled tile, determine whether a printed numeric data value label directly annotates that highlighted bar (printed above/beside its free end or inside the bar body).
+Rules:
+1. If a printed numeric value directly belongs to that highlighted bar, set has_label=true and transcribe the exact printed number in text (including %, decimals, commas, or minus signs). Never estimate, interpolate, or invent a value from bar height.
+2. If NO printed numeric value belongs to that highlighted bar, set has_label=false, text=null, and confidence="low".
+3. Never read axis tick labels, category names, legend text, statistical notes (e.g., p<0.05, n=10, *), or labels belonging to neighboring bars.
+4. Return strict JSON matching the schema for every bar ID.

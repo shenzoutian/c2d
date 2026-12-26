@@ -1,0 +1,30 @@
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+Copyright 2026 Baokun Shen, Qi Huang, Lei Zhu, and Wenjie Yu
+(Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+-------------------------------------------------------------------------------
+Third-Party Components and Model Weights Notice
+-------------------------------------------------------------------------------
+1. Multipanel detector weight `yolo12_unique_multimat.pt` is sourced from
+   CMEG-IITR/yolo12_unique_multimat (revision 7e85bdbe1809e330806f1e8a74ec45e9f1170ed1)
+   and is governed by its upstream license: CC-BY-NC-4.0.
+2. Base host vision-language model `Qwen/Qwen3-VL-2B-Instruct` and DINOv3
+   pretraining weights (`facebook/dinov3-convnext-large-pretrain-lvd1689m`) are
+   governed by their respective upstream licenses.
+3. Reference ICPR metric implementation in `workflower/scr/metric/chartinfo_reference/`
+   retains its original license in `workflower/scr/metric/chartinfo_reference/license.txt`.

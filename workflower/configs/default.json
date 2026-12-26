@@ -1,0 +1,37 @@
+{
+  "format": "f2d-runtime.v2",
+  "crop": {
+    "weights": "../weights/yolo12_unique_multimat.pt",
+    "sha256": "7a92fbc6571ef025575db6613b78b968c7e340f98a044341bb8581cd11f2605f",
+    "confidence": 0.5,
+    "duplicate_iou": 0.85,
+    "content_aware": true,
+    "device": "cuda"
+  },
+  "vlm": {
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "../weights/host_vlm_2b_v2_merged",
+    "api_key_env": "F2D_VLM_API_KEY",
+    "timeout": 240,
+    "max_concurrency": 4,
+    "repetition_penalty": 1.05,
+    "retry_on_loop_or_timeout": true
+  },
+  "iseg": {
+    "checkpoint": "../weights/iseg_pure_vision_cumep18.pt",
+    "sha256": "06398307201500d89336cde96d292e2e8aa07c52cafcd3655566cca6237bfd7a",
+    "device": "cuda",
+    "child_threshold": 0.5,
+    "support_threshold": 0.5
+  },
+  "measure": {
+    "allow_declared_inverted_axes": false,
+    "fast_tick_audit": true,
+    "enable_bar_tip_fallback": true,
+    "upscale_small_vlm_read": true
+  },
+  "datasets": {
+    "benchmark": "../data/benchmark",
+    "showcase": null
+  }
+}

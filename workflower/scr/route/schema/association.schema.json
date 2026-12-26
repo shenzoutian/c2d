@@ -1,0 +1,118 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "target_id": {
+      "title": "Target Id",
+      "type": "string"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "child_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Child Id"
+    },
+    "kind": {
+      "enum": [
+        "curve",
+        "scatter",
+        "bar"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "entry_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Entry Id"
+    },
+    "series_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Series Id"
+    },
+    "component_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Component Id"
+    },
+    "subseries_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Subseries Id"
+    },
+    "coordinate_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Coordinate Id"
+    },
+    "status": {
+      "enum": [
+        "resolved",
+        "ambiguous",
+        "unreadable",
+        "unassigned"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "evidence": {
+      "additionalProperties": true,
+      "title": "Evidence",
+      "type": "object"
+    }
+  },
+  "required": [
+    "target_id",
+    "group_id",
+    "child_id",
+    "kind",
+    "entry_id",
+    "series_id",
+    "component_id",
+    "subseries_id",
+    "coordinate_id",
+    "status",
+    "evidence"
+  ],
+  "title": "Association",
+  "type": "object"
+}

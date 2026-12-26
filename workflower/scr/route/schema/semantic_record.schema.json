@@ -1,0 +1,1160 @@
+{
+  "$defs": {
+    "Bar": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "subseries_id": {
+          "description": "Unique local identity of this independently measured component, including same-family components within one legend series.",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Subseries Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ComponentProvenance"
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "style_note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Style Note"
+        },
+        "type": {
+          "const": "bar",
+          "title": "Type",
+          "type": "string"
+        },
+        "orientation": {
+          "enum": [
+            "vertical",
+            "horizontal",
+            "unknown"
+          ],
+          "title": "Orientation",
+          "type": "string"
+        },
+        "arrangement": {
+          "enum": [
+            "simple",
+            "grouped",
+            "stacked",
+            "grouped_stacked",
+            "overlaid",
+            "unknown"
+          ],
+          "title": "Arrangement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component_id",
+        "subseries_id",
+        "provenance",
+        "color",
+        "type",
+        "orientation",
+        "arrangement"
+      ],
+      "title": "Bar",
+      "type": "object"
+    },
+    "CategoryGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        },
+        "level": {
+          "minimum": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "tick_indices": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tick Indices"
+        }
+      },
+      "required": [
+        "text",
+        "level",
+        "tick_indices"
+      ],
+      "title": "CategoryGroup",
+      "type": "object"
+    },
+    "ChartType": {
+      "additionalProperties": false,
+      "properties": {
+        "types": {
+          "items": {
+            "enum": [
+              "curve",
+              "scatter",
+              "bar"
+            ],
+            "type": "string"
+          },
+          "title": "Types",
+          "type": "array"
+        },
+        "other_types": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Other Types",
+          "type": "array"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "types",
+        "other_types",
+        "complete"
+      ],
+      "title": "ChartType",
+      "type": "object"
+    },
+    "Color": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Visual description; not printed raw text.",
+          "title": "Description"
+        },
+        "rgb_hint": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional approximate RGB hint. Null is not black. Host stores provenance.",
+          "title": "Rgb Hint"
+        }
+      },
+      "required": [
+        "description",
+        "rgb_hint"
+      ],
+      "title": "Color",
+      "type": "object"
+    },
+    "ComponentBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "binding": {
+          "discriminator": {
+            "mapping": {
+              "ambiguous": "#/$defs/CoordinateAmbiguous",
+              "resolved": "#/$defs/CoordinateResolved",
+              "unknown": "#/$defs/UnknownBinding"
+            },
+            "propertyName": "status"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CoordinateResolved"
+            },
+            {
+              "$ref": "#/$defs/CoordinateAmbiguous"
+            },
+            {
+              "$ref": "#/$defs/UnknownBinding"
+            }
+          ],
+          "title": "Binding"
+        }
+      },
+      "required": [
+        "component_id",
+        "binding"
+      ],
+      "title": "ComponentBinding",
+      "type": "object"
+    },
+    "ComponentProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "const": "iseg",
+          "title": "Source",
+          "type": "string"
+        },
+        "predicted_entry_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Predicted Entry Id",
+          "type": "string"
+        },
+        "group_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Group Id",
+          "type": "string"
+        },
+        "child_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Child Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "predicted_entry_id",
+        "group_id",
+        "child_id"
+      ],
+      "title": "ComponentProvenance",
+      "type": "object"
+    },
+    "Coordinate": {
+      "additionalProperties": false,
+      "description": "Host-derived component ownership; VLM observes axes/systems only.",
+      "properties": {
+        "axes": {
+          "items": {
+            "$ref": "#/$defs/ReviewedAxis"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "systems": {
+          "items": {
+            "$ref": "#/$defs/CoordinateSystem"
+          },
+          "title": "Systems",
+          "type": "array"
+        },
+        "unassigned_annotations": {
+          "items": {
+            "$ref": "#/$defs/UnassignedAnnotation"
+          },
+          "title": "Unassigned Annotations",
+          "type": "array"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "bindings": {
+          "items": {
+            "$ref": "#/$defs/ComponentBinding"
+          },
+          "title": "Bindings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "axes",
+        "systems",
+        "complete",
+        "bindings"
+      ],
+      "title": "Coordinate",
+      "type": "object"
+    },
+    "CoordinateAmbiguous": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "ambiguous",
+          "title": "Status",
+          "type": "string"
+        },
+        "candidate_coordinate_ids": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Candidate Coordinate Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "candidate_coordinate_ids"
+      ],
+      "title": "CoordinateAmbiguous",
+      "type": "object"
+    },
+    "CoordinateResolved": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "resolved",
+          "title": "Status",
+          "type": "string"
+        },
+        "coordinate_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Coordinate Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "coordinate_id"
+      ],
+      "title": "CoordinateResolved",
+      "type": "object"
+    },
+    "CoordinateSystem": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Coordinate Id",
+          "type": "string"
+        },
+        "x_axis_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "X Axis Id"
+        },
+        "y_axis_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Y Axis Id"
+        }
+      },
+      "required": [
+        "coordinate_id",
+        "x_axis_id",
+        "y_axis_id"
+      ],
+      "title": "CoordinateSystem",
+      "type": "object"
+    },
+    "Curve": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "subseries_id": {
+          "description": "Unique local identity of this independently measured component, including same-family components within one legend series.",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Subseries Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ComponentProvenance"
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "style_note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Style Note"
+        },
+        "type": {
+          "const": "curve",
+          "title": "Type",
+          "type": "string"
+        },
+        "line_style": {
+          "enum": [
+            "solid",
+            "dash",
+            "dot",
+            "dashdot",
+            "other",
+            "unknown"
+          ],
+          "title": "Line Style",
+          "type": "string"
+        }
+      },
+      "required": [
+        "component_id",
+        "subseries_id",
+        "provenance",
+        "color",
+        "type",
+        "line_style"
+      ],
+      "title": "Curve",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "JSON Pointer relative to the owning task body.",
+          "pattern": "^(?:/.*)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "unreadable",
+            "ambiguous",
+            "incomplete",
+            "unsupported",
+            "conflict",
+            "out_of_view"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "candidates": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "Legend": {
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/LegendEntry"
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/Series"
+          },
+          "title": "Series",
+          "type": "array"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entries",
+        "series",
+        "complete"
+      ],
+      "title": "Legend",
+      "type": "object"
+    },
+    "LegendEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "entry_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Entry Id",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        },
+        "label_role": {
+          "const": "series",
+          "title": "Label Role",
+          "type": "string"
+        },
+        "binding": {
+          "discriminator": {
+            "mapping": {
+              "resolved": "#/$defs/SeriesResolved",
+              "unknown": "#/$defs/UnknownBinding"
+            },
+            "propertyName": "status"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SeriesResolved"
+            },
+            {
+              "$ref": "#/$defs/UnknownBinding"
+            }
+          ],
+          "title": "Binding"
+        }
+      },
+      "required": [
+        "entry_id",
+        "text",
+        "label_role",
+        "binding"
+      ],
+      "title": "LegendEntry",
+      "type": "object"
+    },
+    "Marker": {
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "enum": [
+            "circle",
+            "square",
+            "triangle",
+            "diamond",
+            "x",
+            "plus",
+            "other",
+            "unknown"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "filled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Filled"
+        }
+      },
+      "required": [
+        "shape",
+        "filled"
+      ],
+      "title": "Marker",
+      "type": "object"
+    },
+    "ReviewedAxis": {
+      "additionalProperties": false,
+      "properties": {
+        "axis_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Axis Id",
+          "type": "string"
+        },
+        "dimension": {
+          "enum": [
+            "x",
+            "y"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "bottom",
+            "top",
+            "left",
+            "right",
+            "interior",
+            "unknown"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Title"
+        },
+        "unit_raw": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit Raw"
+        },
+        "scale_type": {
+          "enum": [
+            "linear",
+            "log",
+            "symlog",
+            "categorical",
+            "other",
+            "unknown"
+          ],
+          "title": "Scale Type",
+          "type": "string"
+        },
+        "increasing_towards": {
+          "description": "Screen direction along which this axis's values increase, read from the printed axis itself. x is right or left, y is up or down, unknown when the axis carries no readable value order. Disagreement with the direction derived from printed labels is recorded as advisory evidence.",
+          "enum": [
+            "right",
+            "left",
+            "up",
+            "down",
+            "unknown"
+          ],
+          "title": "Increasing Towards",
+          "type": "string"
+        },
+        "tick_labels_order": {
+          "description": "Mandatory screen order: x left_to_right, y top_to_bottom, including inverted and categorical axes. Never sort by numeric value.",
+          "enum": [
+            "left_to_right",
+            "top_to_bottom"
+          ],
+          "title": "Tick Labels Order",
+          "type": "string"
+        },
+        "tick_labels": {
+          "description": "Printed label slots, in the declared tick_labels_order. Null preserves an unreadable slot.",
+          "items": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Tick Labels",
+          "type": "array"
+        },
+        "sequence_complete": {
+          "title": "Sequence Complete",
+          "type": "boolean"
+        },
+        "annotations": {
+          "description": "Independent printed scale/multiplier/offset/unit notes. Null preserves a visible but unreadable note.",
+          "items": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Annotations",
+          "type": "array"
+        },
+        "category_groups": {
+          "items": {
+            "$ref": "#/$defs/CategoryGroup"
+          },
+          "title": "Category Groups",
+          "type": "array"
+        },
+        "tick_audit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TickAudit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "category_unit": {
+          "default": false,
+          "title": "Category Unit",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "axis_id",
+        "dimension",
+        "side",
+        "title",
+        "unit_raw",
+        "scale_type",
+        "increasing_towards",
+        "tick_labels_order",
+        "tick_labels",
+        "sequence_complete",
+        "annotations"
+      ],
+      "title": "ReviewedAxis",
+      "type": "object"
+    },
+    "ReviewedTick": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "title": "Position",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "anchor",
+            "extra",
+            "uncertain",
+            "unused"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        },
+        "source_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Index"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "position",
+        "status",
+        "text",
+        "source_index"
+      ],
+      "title": "ReviewedTick",
+      "type": "object"
+    },
+    "Scatter": {
+      "additionalProperties": false,
+      "properties": {
+        "component_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Component Id",
+          "type": "string"
+        },
+        "subseries_id": {
+          "description": "Unique local identity of this independently measured component, including same-family components within one legend series.",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.:-]*$",
+          "title": "Subseries Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ComponentProvenance"
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "style_note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Style Note"
+        },
+        "type": {
+          "const": "scatter",
+          "title": "Type",
+          "type": "string"
+        },
+        "marker": {
+          "$ref": "#/$defs/Marker"
+        }
+      },
+      "required": [
+        "component_id",
+        "subseries_id",
+        "provenance",
+        "color",
+        "type",
+        "marker"
+      ],
+      "title": "Scatter",
+      "type": "object"
+    },
+    "Series": {
+      "additionalProperties": false,
+      "description": "Legend identity whose components are independently measured subseries.",
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "predicted_entry_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Predicted Entry Id",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "bar": "#/$defs/Bar",
+                "curve": "#/$defs/Curve",
+                "scatter": "#/$defs/Scatter"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Curve"
+              },
+              {
+                "$ref": "#/$defs/Scatter"
+              },
+              {
+                "$ref": "#/$defs/Bar"
+              }
+            ]
+          },
+          "title": "Components",
+          "type": "array"
+        }
+      },
+      "required": [
+        "series_id",
+        "predicted_entry_id",
+        "components"
+      ],
+      "title": "Series",
+      "type": "object"
+    },
+    "SeriesResolved": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "resolved",
+          "title": "Status",
+          "type": "string"
+        },
+        "series_ids": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Series Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "series_ids"
+      ],
+      "title": "SeriesResolved",
+      "type": "object"
+    },
+    "TickAudit": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "reviewed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "original_labels": {
+          "items": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Original Labels",
+          "type": "array"
+        },
+        "slots": {
+          "items": {
+            "$ref": "#/$defs/ReviewedTick"
+          },
+          "title": "Slots",
+          "type": "array"
+        },
+        "missing_source_indices": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Missing Source Indices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "original_labels",
+        "slots",
+        "missing_source_indices"
+      ],
+      "title": "TickAudit",
+      "type": "object"
+    },
+    "UnassignedAnnotation": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        },
+        "candidate_axis_ids": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+            "type": "string"
+          },
+          "title": "Candidate Axis Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "UnassignedAnnotation",
+      "type": "object"
+    },
+    "UnknownBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "unknown",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "UnknownBinding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "f2d.vlm.v7",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "images_id": {
+      "description": "Exact input basename including extension, supplied by Host.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Images Id",
+      "type": "string"
+    },
+    "image_son_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Host materialized view ID, including whole-source views; null before view creation (layout task).",
+      "title": "Image Son Id"
+    },
+    "chart_type": {
+      "$ref": "#/$defs/ChartType"
+    },
+    "legend": {
+      "$ref": "#/$defs/Legend"
+    },
+    "coordinate": {
+      "$ref": "#/$defs/Coordinate"
+    }
+  },
+  "required": [
+    "schema_version",
+    "images_id",
+    "image_son_id",
+    "chart_type",
+    "legend",
+    "coordinate"
+  ],
+  "title": "SemanticRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:f2d:vlm:v7:semantic_record",
+  "description": "F2D VLM v5 observation and Host composition contract. Use semantic.validate for cross-reference/identity checks in addition to JSON Schema validation."
+}

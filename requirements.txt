@@ -1,0 +1,20 @@
+torch>=2.1
+torchvision>=0.16
+timm>=1.0
+transformers>=4.46
+safetensors>=0.4
+numpy>=1.24
+scipy>=1.10
+Pillow>=10
+opencv-python>=4.8
+pydantic>=2
+jsonschema>=4.23
+requests>=2.31
+editdistance>=0.8
+matplotlib>=3.7
+ultralytics>=8.3
+# Optional for local Host VLM serving:
+# vllm>=0.7
+# xgrammar>=0.1
+# Optional for unit tests:
+# pytest>=8.0

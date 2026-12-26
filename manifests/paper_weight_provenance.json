@@ -1,0 +1,38 @@
+{
+  "format": "chart2data-paper-provenance.v1",
+  "paper_title": "Chart2data: Decoupling Instance Segmentation and Vision-Language Reading for Scientific Chart Data Extraction",
+  "total_system_parameters": "2.34B (0.21B ISeg + 2.13B Host VLM, excluding 39 MiB YOLOv12 detector)",
+  "models": {
+    "iseg": {
+      "file": "weights/iseg_pure_vision_cumep18.pt",
+      "architecture": "iseg_route_c_v1",
+      "vlm_variant": "none",
+      "parameters": "0.21B",
+      "dtype": "fp32",
+      "size_bytes": 825870595,
+      "sha256": "06398307201500d89336cde96d292e2e8aa07c52cafcd3655566cca6237bfd7a",
+      "training_schedule": "18 cumulative epochs (123.8k updates: 6 base epochs / 37.5k updates on 58k procedural + 18,963 PMC, followed by 12 cosine-annealed epochs incorporating 16.8k multi-renderer pool)"
+    },
+    "host_vlm_lora": {
+      "file": "weights/host_vlm_2b_v2_lora.pt",
+      "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+      "parameters": "2.13B (36.70M trainable LoRA params across 204 adapted LLM & visual-merger linears)",
+      "lora_rank": 32,
+      "lora_alpha": 64.0,
+      "training_steps": 2648,
+      "training_samples": 21184,
+      "validation_samples": 1369,
+      "best_val_loss": 0.02596,
+      "size_bytes": 73537035,
+      "sha256": "86bad7e0df41f728b2aee95bc022e4c4cc18ea7dd08bf5dd4d4d78a22dd17f7a"
+    },
+    "multipanel_detector": {
+      "file": "weights/yolo12_unique_multimat.pt",
+      "upstream_repo": "CMEG-IITR/yolo12_unique_multimat",
+      "upstream_revision": "7e85bdbe1809e330806f1e8a74ec45e9f1170ed1",
+      "size_bytes": 40836967,
+      "sha256": "7a92fbc6571ef025575db6613b78b968c7e340f98a044341bb8581cd11f2605f",
+      "license": "CC-BY-NC-4.0"
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "$defs": {
+    "Color": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Visual description; not printed raw text.",
+          "title": "Description"
+        },
+        "rgb_hint": {
+          "anyOf": [
+            {
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional approximate RGB hint. Null is not black. Host stores provenance.",
+          "title": "Rgb Hint"
+        }
+      },
+      "required": [
+        "description",
+        "rgb_hint"
+      ],
+      "title": "Color",
+      "type": "object"
+    },
+    "SymbolObservation": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "One local symbol's visible label; ambiguity cannot establish a series.",
+          "properties": {
+            "observed_text": {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            "candidate_texts": {
+              "description": "Distinct visible alternatives only; never semantic identities.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 0,
+              "minItems": 0,
+              "title": "Candidate Texts",
+              "type": "array"
+            },
+            "color": {
+              "$ref": "#/$defs/Color"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reason"
+            },
+            "uniqueness": {
+              "const": "unique",
+              "type": "string"
+            },
+            "status": {
+              "const": "readable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "observed_text",
+            "candidate_texts",
+            "color",
+            "reason",
+            "uniqueness",
+            "status"
+          ],
+          "title": "SymbolObservation",
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "One local symbol's visible label; ambiguity cannot establish a series.",
+          "properties": {
+            "observed_text": {
+              "type": "null"
+            },
+            "candidate_texts": {
+              "description": "Distinct visible alternatives only; never semantic identities.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 0,
+              "minItems": 0,
+              "title": "Candidate Texts",
+              "type": "array"
+            },
+            "color": {
+              "$ref": "#/$defs/Color"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reason"
+            },
+            "uniqueness": {
+              "const": "none",
+              "type": "string"
+            },
+            "status": {
+              "const": "unreadable",
+              "type": "string"
+            }
+          },
+          "required": [
+            "observed_text",
+            "candidate_texts",
+            "color",
+            "reason",
+            "uniqueness",
+            "status"
+          ],
+          "title": "SymbolObservation",
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "One local symbol's visible label; ambiguity cannot establish a series.",
+          "properties": {
+            "observed_text": {
+              "type": "null"
+            },
+            "candidate_texts": {
+              "description": "Distinct visible alternatives only; never semantic identities.",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 0,
+              "minItems": 0,
+              "title": "Candidate Texts",
+              "type": "array"
+            },
+            "color": {
+              "$ref": "#/$defs/Color"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reason"
+            },
+            "uniqueness": {
+              "const": "none",
+              "type": "string"
+            },
+            "status": {
+              "const": "unassigned",
+              "type": "string"
+            }
+          },
+          "required": [
+            "observed_text",
+            "candidate_texts",
+            "color",
+            "reason",
+            "uniqueness",
+            "status"
+          ],
+          "title": "SymbolObservation",
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "One local symbol's visible label; ambiguity cannot establish a series.",
+          "properties": {
+            "observed_text": {
+              "type": "null"
+            },
+            "candidate_texts": {
+              "description": "Distinct visible alternatives only; never semantic identities.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "title": "Candidate Texts",
+              "type": "array"
+            },
+            "color": {
+              "$ref": "#/$defs/Color"
+            },
+            "reason": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reason"
+            },
+            "uniqueness": {
+              "const": "ambiguous",
+              "type": "string"
+            },
+            "status": {
+              "const": "unassigned",
+              "type": "string"
+            }
+          },
+          "required": [
+            "observed_text",
+            "candidate_texts",
+            "color",
+            "reason",
+            "uniqueness",
+            "status"
+          ],
+          "title": "SymbolObservation",
+          "type": "object"
+        }
+      ],
+      "title": "SymbolObservation"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "observation": {
+      "$ref": "#/$defs/SymbolObservation"
+    }
+  },
+  "required": [
+    "observation"
+  ],
+  "title": "SymbolObservationResponse",
+  "type": "object"
+}

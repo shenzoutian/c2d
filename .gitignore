@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
+.vscode/
+
+# Runtime outputs, local datasets, and downloaded model binaries
+/workflower/output/
+/output/
+/data/
+/weights/*.pt
+/weights/*.pth
+/weights/*.safetensors
+/weights/host_vlm_2b_v2_merged/
+/ISeg/backbone-weight/dinov3-convnext-large-pretrain-lvd1689m/
+/ISeg/backbone-weight/Qwen3-VL-2B-Instruct/
+/ISeg/parameter/
+/workflower/scr/cv_crop/weights/*.pt

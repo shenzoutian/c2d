@@ -1,0 +1,409 @@
+{
+  "$defs": {
+    "Axis": {
+      "additionalProperties": false,
+      "properties": {
+        "axis_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Axis Id",
+          "type": "string"
+        },
+        "dimension": {
+          "enum": [
+            "x",
+            "y"
+          ],
+          "title": "Dimension",
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "bottom",
+            "top",
+            "left",
+            "right",
+            "interior",
+            "unknown"
+          ],
+          "title": "Side",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Title"
+        },
+        "unit_raw": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit Raw"
+        },
+        "scale_type": {
+          "enum": [
+            "linear",
+            "log",
+            "symlog",
+            "categorical",
+            "other",
+            "unknown"
+          ],
+          "title": "Scale Type",
+          "type": "string"
+        },
+        "increasing_towards": {
+          "description": "Screen direction along which this axis's values increase, read from the printed axis itself. x is right or left, y is up or down, unknown when the axis carries no readable value order. Disagreement with the direction derived from printed labels is recorded as advisory evidence.",
+          "enum": [
+            "right",
+            "left",
+            "up",
+            "down",
+            "unknown"
+          ],
+          "title": "Increasing Towards",
+          "type": "string"
+        },
+        "tick_labels_order": {
+          "description": "Mandatory screen order: x left_to_right, y top_to_bottom, including inverted and categorical axes. Never sort by numeric value.",
+          "enum": [
+            "left_to_right",
+            "top_to_bottom"
+          ],
+          "title": "Tick Labels Order",
+          "type": "string"
+        },
+        "tick_labels": {
+          "description": "Printed label slots, in the declared tick_labels_order. Null preserves an unreadable slot.",
+          "items": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Tick Labels",
+          "type": "array"
+        },
+        "sequence_complete": {
+          "title": "Sequence Complete",
+          "type": "boolean"
+        },
+        "annotations": {
+          "description": "Independent printed scale/multiplier/offset/unit notes. Null preserves a visible but unreadable note.",
+          "items": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Annotations",
+          "type": "array"
+        },
+        "category_groups": {
+          "items": {
+            "$ref": "#/$defs/CategoryGroup"
+          },
+          "title": "Category Groups",
+          "type": "array"
+        }
+      },
+      "required": [
+        "axis_id",
+        "dimension",
+        "side",
+        "title",
+        "unit_raw",
+        "scale_type",
+        "increasing_towards",
+        "tick_labels_order",
+        "tick_labels",
+        "sequence_complete",
+        "annotations"
+      ],
+      "title": "Axis",
+      "type": "object"
+    },
+    "CategoryGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        },
+        "level": {
+          "minimum": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "tick_indices": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tick Indices"
+        }
+      },
+      "required": [
+        "text",
+        "level",
+        "tick_indices"
+      ],
+      "title": "CategoryGroup",
+      "type": "object"
+    },
+    "CoordinateObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "axes": {
+          "items": {
+            "$ref": "#/$defs/Axis"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "systems": {
+          "items": {
+            "$ref": "#/$defs/CoordinateSystem"
+          },
+          "title": "Systems",
+          "type": "array"
+        },
+        "unassigned_annotations": {
+          "items": {
+            "$ref": "#/$defs/UnassignedAnnotation"
+          },
+          "title": "Unassigned Annotations",
+          "type": "array"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "boolean"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/Issue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "axes",
+        "systems",
+        "complete"
+      ],
+      "title": "CoordinateObservation",
+      "type": "object"
+    },
+    "CoordinateSystem": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "title": "Coordinate Id",
+          "type": "string"
+        },
+        "x_axis_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "X Axis Id"
+        },
+        "y_axis_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Y Axis Id"
+        }
+      },
+      "required": [
+        "coordinate_id",
+        "x_axis_id",
+        "y_axis_id"
+      ],
+      "title": "CoordinateSystem",
+      "type": "object"
+    },
+    "Issue": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "JSON Pointer relative to the owning task body.",
+          "pattern": "^(?:/.*)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "unreadable",
+            "ambiguous",
+            "incomplete",
+            "unsupported",
+            "conflict",
+            "out_of_view"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "candidates": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "Issue",
+      "type": "object"
+    },
+    "UnassignedAnnotation": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text"
+        },
+        "candidate_axis_ids": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+            "type": "string"
+          },
+          "title": "Candidate Axis Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "UnassignedAnnotation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "f2d.vlm.v7",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "images_id": {
+      "description": "Exact input basename including extension, supplied by Host.",
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Images Id",
+      "type": "string"
+    },
+    "image_son_id": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Host materialized view ID, including whole-source views; null before view creation (layout task).",
+      "title": "Image Son Id"
+    },
+    "coordinate": {
+      "$ref": "#/$defs/CoordinateObservation"
+    }
+  },
+  "required": [
+    "schema_version",
+    "images_id",
+    "image_son_id",
+    "coordinate"
+  ],
+  "title": "CoordinateResponse",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:f2d:vlm:v7:coordinate",
+  "description": "F2D VLM v5 observation and Host composition contract. Use semantic.validate for cross-reference/identity checks in addition to JSON Schema validation."
+}
